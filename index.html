@@ -32,27 +32,29 @@
       justify-content: flex-end;
       margin-bottom: 14px;
     }
-    .lang-switch {
+    .lang-select-wrap {
       display: inline-flex;
-      gap: 4px;
+      align-items: center;
+      gap: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px;
+      padding: 6px 12px;
     }
-    .lang-btn {
+    .lang-select-icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+    .lang-select {
       border: 0;
       background: transparent;
-      color: var(--sub);
+      color: var(--text);
       font-weight: 600;
       font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 999px;
+      font-family: inherit;
       cursor: pointer;
-    }
-    .lang-btn.active {
-      background: var(--brand);
-      color: #ffffff;
+      outline: none;
+      padding-right: 4px;
     }
     .hero {
       background: var(--brand);
@@ -130,10 +132,13 @@
 <body data-active-lang="en">
   <main>
     <div class="topbar">
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-set-lang="en">English</button>
-        <button type="button" class="lang-btn" data-set-lang="ko">한국어</button>
-      </div>
+      <label class="lang-select-wrap" for="lang-select">
+        <span class="lang-select-icon" aria-hidden="true">&#127760;</span>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
+      </label>
     </div>
 
     <!-- English -->
@@ -231,23 +236,23 @@
 
   <script>
     (function () {
-      var btns = document.querySelectorAll('[data-set-lang]');
+      var select = document.getElementById('lang-select');
+      var supported = ['en', 'ko'];
       function applyLang(lang) {
-        var target = lang === 'ko' ? 'ko' : 'en';
+        var target = supported.indexOf(lang) >= 0 ? lang : 'en';
         document.body.setAttribute('data-active-lang', target);
         document.documentElement.lang = target;
-        btns.forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-set-lang') === target);
-        });
+        if (select) select.value = target;
       }
       var params = new URLSearchParams(window.location.search);
-      var initial = params.get('lang') || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+      var navLang = (navigator.language || '').toLowerCase().slice(0, 2);
+      var initial = params.get('lang') || (supported.indexOf(navLang) >= 0 ? navLang : 'en');
       applyLang(initial);
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          applyLang(b.getAttribute('data-set-lang'));
+      if (select) {
+        select.addEventListener('change', function (e) {
+          applyLang(e.target.value);
         });
-      });
+      }
     })();
   </script>
 </body>
