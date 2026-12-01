@@ -17,7 +17,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -25,7 +25,34 @@
     main {
       max-width: 760px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--sub);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--brand);
+      color: #ffffff;
     }
     .card {
       background: var(--card);
@@ -44,18 +71,27 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
+    .notice {
+      background: #f3f4f6;
+      border-left: 3px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 20px;
+    }
     h1 {
       margin: 0 0 8px;
       font-size: 28px;
       line-height: 1.25;
     }
     .meta {
-      margin: 0 0 24px;
+      margin: 0 0 20px;
       font-size: 14px;
       color: var(--sub);
     }
     h2 {
-      margin: 28px 0 10px;
+      margin: 26px 0 10px;
       font-size: 18px;
       color: var(--brand);
     }
@@ -63,11 +99,6 @@
       font-size: 15px;
       color: var(--text);
     }
-    ul {
-      padding-left: 20px;
-      margin: 8px 0 0;
-    }
-    li { margin-bottom: 6px; }
     a {
       color: var(--brand);
       text-decoration: underline;
@@ -83,11 +114,22 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+    [data-lang] { display: none; }
+    body[data-active-lang="en"] [data-lang="en"] { display: block; }
+    body[data-active-lang="ko"] [data-lang="ko"] { display: block; }
   </style>
 </head>
-<body>
+<body data-active-lang="en">
   <main>
-    <article class="card">
+    <div class="topbar">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-set-lang="en">English</button>
+        <button type="button" class="lang-btn" data-set-lang="ko">한국어</button>
+      </div>
+    </div>
+
+    <!-- English (Governing Version) -->
+    <article class="card" data-lang="en">
       <span class="badge">PickerLog • On-Device Privacy</span>
       <h1>Privacy Policy</h1>
       <p class="meta">Effective Date: 2026-12-01 &middot; Applies to the PickerLog mobile and web application</p>
@@ -154,6 +196,90 @@
         <span>&copy; 2026 PickerLog</span>
       </div>
     </article>
+
+    <!-- Korean (Convenience Translation) -->
+    <article class="card" data-lang="ko">
+      <span class="badge">PickerLog • 온디바이스 개인정보 보호</span>
+      <h1>개인정보처리방침</h1>
+      <p class="meta">시행일: 2026-12-01 &middot; PickerLog 모바일 및 웹 애플리케이션 적용</p>
+      <div class="notice">
+        본 한국어 문서는 사용자 편의를 위해 제공되는 번역본이며, 법적 해석이나 스토어 심사 기준에서는 영문본(English)이 우선 적용됩니다.
+      </div>
+
+      <h2>1. 요약 — 개인정보를 수집하지 않습니다</h2>
+      <p>
+        <strong>PickerLog는 어떠한 개인정보도 수집, 전송, 판매 또는 제3자와 공유하지 않습니다.</strong>
+        본 앱은 회원가입, 원격 서버, 제3자 분석(Analytics), 크래시 추적기, 광고 SDK 없이 100% 사용자 기기 내부(온디바이스)에서 동작하도록 설계되었습니다.
+      </p>
+
+      <h2>2. 기기 내부 로컬 저장</h2>
+      <p>
+        사용자가 입력하는 모든 근무 기록, 수확량, 단가/시급, 세율 선택, 메모 및 설정 데이터는 오직 사용자 기기 내부 저장소(<code>AsyncStorage</code>)에만 저장됩니다.
+        개발자는 사용자의 저장 기록에 접근할 수 없습니다.
+      </p>
+
+      <h2>3. 사용자 주도 백업 및 내보내기</h2>
+      <p>
+        PickerLog는 사용자가 직접 실행할 때에만 기록을 JSON 백업 또는 CSV 파일로 내보내거나 기기 내 JSON 파일에서 복원할 수 있는 기능을 제공합니다.
+        이 과정은 운영체제(iOS/Android/웹)의 기본 파일 선택기와 공유 시트를 통해 기기 내에서만 처리되며, 개발자 서버로 전송되지 않습니다.
+      </p>
+
+      <h2>4. 외부 정부 기관 및 지원 링크</h2>
+      <p>
+        앱 내에는 편의를 위해
+        <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work" target="_blank" rel="noopener noreferrer">호주 이민성(Department of Home Affairs)</a>,
+        <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-working-holiday-makers" target="_blank" rel="noopener noreferrer">호주 국세청(ATO)</a> 및 GitHub 지원 페이지로 연결되는 외부 링크가 포함되어 있습니다.
+        외부 링크로 이동하면 해당 기관 또는 서비스의 개인정보처리방침이 적용됩니다.
+      </p>
+
+      <h2>5. 데이터 삭제 방법</h2>
+      <p>
+        모든 데이터는 기기 내부에만 저장되므로, 앱 안에서 개별 기록을 언제든 삭제할 수 있으며 PickerLog 앱을 기기에서 삭제(언인스톨)하면 저장된 모든 데이터가 즉시 영구 삭제됩니다.
+      </p>
+
+      <h2>6. 아동의 개인정보 보호</h2>
+      <p>
+        PickerLog는 호주 워킹홀리데이 성인 근무자를 대상으로 하며, 만 13세 미만 아동을 포함한 누구의 개인정보도 고의로 수집하지 않습니다.
+      </p>
+
+      <h2>7. 개인정보처리방침 변경</h2>
+      <p>
+        향후 앱 업데이트로 개인정보 처리 방식에 변경이 발생할 경우, 변경 사항 적용 전에 본 페이지와 상단 시행일을 먼저 갱신합니다.
+      </p>
+
+      <h2>8. 문의 및 지원</h2>
+      <p>
+        개인정보처리방침 관련 질문이나 기술 지원이 필요한 경우 공식 GitHub 지원 페이지에 이슈를 남겨주세요:
+        <a href="https://github.com/Chris99ChangHo/pickerlog-docs/issues" target="_blank" rel="noopener noreferrer">https://github.com/Chris99ChangHo/pickerlog-docs/issues</a>.
+      </p>
+
+      <div class="footer">
+        <a href="./index.html?lang=ko">&larr; PickerLog 홈으로 돌아가기</a>
+        <span>&copy; 2026 PickerLog</span>
+      </div>
+    </article>
   </main>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      function applyLang(lang) {
+        var target = lang === 'ko' ? 'ko' : 'en';
+        document.body.setAttribute('data-active-lang', target);
+        document.documentElement.lang = target;
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === target);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+      applyLang(initial);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyLang(b.getAttribute('data-set-lang'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
