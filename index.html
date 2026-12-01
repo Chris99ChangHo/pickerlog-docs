@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PickerLog — Offline Farm &amp; Berry Picking Log for Australia WHM</title>
+  <style>
+    :root {
+      --brand: #1b7f3a;
+      --brand-soft: #eafbea;
+      --bg: #f6fbf6;
+      --card: #ffffff;
+      --text: #111827;
+      --sub: #4b5563;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      background: var(--brand);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 16px;
+      opacity: 0.94;
+      max-width: 600px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--brand);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--sub);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>PickerLog</h1>
+      <p>
+        An offline-first farm &amp; berry picking work log designed for Working Holiday Makers (Subclass 417/462)
+        in Australia. Track piece-rate and hourly earnings, check regional postcodes, and back up your records privately on-device.
+      </p>
+    </section>
+
+    <section class="grid" aria-label="Key Features">
+      <div class="card">
+        <h2>Offline Work &amp; Pay Logging</h2>
+        <p>Log daily piece-rate (kg, punnet, bucket) or hourly shifts even in remote farms with zero mobile reception.</p>
+      </div>
+      <div class="card">
+        <h2>ATO WHM Tax Estimates</h2>
+        <p>Calculate gross, withholding tax (15%, 30%, 0%, or custom rate), and estimated net pay in AUD.</p>
+      </div>
+      <div class="card">
+        <h2>Regional Postcode Lookup</h2>
+        <p>Search Australian postcodes and suburbs offline for Subclass 417/462 Regional Australia farm work reference.</p>
+      </div>
+      <div class="card">
+        <h2>Private Local Backup &amp; CSV</h2>
+        <p>Export full JSON backups or tax-ready CSV summaries via your device share sheet — no account or cloud required.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Support &amp; Privacy</h2>
+      <p>
+        PickerLog stores all data strictly on your device and collects no personal information.
+        Need help, found a bug, or want to report a postcode/tax update? Reach out via GitHub Issues.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Chris99ChangHo/pickerlog-docs/issues" target="_blank" rel="noopener noreferrer">Open Support Issue</a>
+        <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <footer>
+      Disclaimer: Pay calculations and postcode lookup are for personal reference only. Always verify official rules with the Department of Home Affairs and the ATO.
+    </footer>
+  </main>
+</body>
+</html>
